@@ -1,0 +1,54 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+:root{
+  --font-primary: "Open Sans", sans-serif;
+  --font-secondary:  "Jost", sans-serif;
+  --color-primary: #035a63;
+  --color-secondary: #23a75a;
+}
+
+body {
+  margin: 0;
+ font-family: var( --font-secondary);
+}
+
+code {
+  font-family: var(--font-secondary);
+}
+
+/* Demo badge - top center on all pages */
+.demo-version-text {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  /*background: rgba(3, 90, 99, 0.9);  uses primary color */
+  
+ color: #f30101;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1; 
+  z-index: 9999;
+  pointer-events: none; /* don't block clicks */
+}
+
+@media (min-width: 768px) {
+  .demo-version-text {
+    padding: 8px 12px;
+    font-size: 25px;
+    top: calc(16px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Mobile: push demo badge below navbar and keep small */
+@media (max-width: 767px) {
+  .demo-version-text {
+    top: 30px; /* sit below navbar */
+    font-size: 12px;
+  }
+}
+
+/* Hide demo version text when chat modal is open */
+body:has(.chat-modal-overlay) .demo-version-text {
+  display: none !important;
+}

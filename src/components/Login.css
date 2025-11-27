@@ -1,0 +1,868 @@
+/* Login.css - Complete Working Version with Phone OTP & id Support */
+.login-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Left Side - Welcome Section */
+.login-left {
+  flex: 1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: white;
+  position: relative;
+}
+
+.login-image-section {
+  text-align: center;
+  max-width: 500px;
+}
+
+.login-image-placeholder h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+.login-image-placeholder p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  color: white;
+}
+
+.connection-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Right Side - Form Section */
+.login-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0.5rem;
+  background: white;
+}
+
+.login-form-container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0.5rem;
+}
+
+/* Scrollbar styling for form container */
+.login-form-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.login-form-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.login-form-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.login-form-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Logo Styles */
+.logo {
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.logo-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.logo-image {
+  height: 45px;
+  width: auto;
+}
+
+/* Headings */
+h2 {
+  text-align: center;
+  color: #333;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  margin-top: 0;
+}
+
+h3 {
+  color: #555;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  margin-top: 0;
+}
+
+.signup-title {
+  color: #1a73e8;
+  margin-bottom: 10px;
+  margin-top: 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Messages */
+.error-message {
+  background-color: #fee;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.success-message {
+  background-color: #f0fff4;
+  border: 1px solid #c6f6d5;
+  color: #2d5016;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.85rem;
+}
+
+/* Input Fields */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  background: white;
+  color: #333;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #999;
+}
+
+.form-group input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Password Field with Eye Icon */
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 45px;
+}
+
+.toggle-password-eye {
+  position: absolute;
+  right: 9px;
+  top: 45%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  font-size: 1.2rem;
+  padding: 5px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.toggle-password-eye:hover {
+  color: #333;
+}
+
+.toggle-password-eye:focus {
+  outline: none;
+  color: #1a73e8;
+}
+
+
+/* Field hints */
+.field-hint {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  color: #666;
+}
+
+.field-hint.error {
+  color: #dc3545;
+  font-weight: 600;
+}
+/* Forgot ID/Password Styles */
+.forgot-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 5px 0;
+  font-size: 0.85rem;
+}
+
+.link-separator {
+  color: #666;
+  font-weight: bold;
+}
+
+.forgot-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.forgot-modal {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.forgot-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.forgot-modal-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.3rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  color: #333;
+  background: #f5f5f5;
+  border-radius: 50%;
+}
+
+.forgot-form {
+  margin-bottom: 20px;
+}
+
+.forgot-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.recovery-btn {
+  flex: 2;
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.recovery-btn:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+.recovery-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  flex: 1;
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: #545b62;
+}
+
+.recovery-info {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  border-left: 4px solid ;
+}
+
+/* Login.css - Phone input with country code on left and Get OTP inside */
+
+.phone-input-combined {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+
+.phone-input-combined:focus-within {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.country-code-left {
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  background: #f8f9fa;
+  border-right: 1px solid #ddd;
+  height: 48px;
+  font-weight: 500;
+  color: #333;
+  min-width: 70px;
+  justify-content: center;
+}
+
+.phone-input-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.phone-input-field {
+  width: 100%;
+  border: none;
+  padding: 12px 110px 12px 16px;
+  font-size: 14px;
+  outline: none;
+  background: transparent;
+}
+
+.phone-input-field:disabled {
+  background: #f5f5f5;
+}
+
+.get-otp-inside {
+  position: absolute;
+  right: 1px;
+  top: 52px;
+  transform: translateY(-50%);
+  background:blue;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+
+.get-otp-inside:hover:not(:disabled) {
+  background:green;
+}
+
+.get-otp-inside:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* OTP Styles */
+.otp-input-container {
+  margin-top: 20px;
+}
+
+.otp-label {
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #333;
+}
+
+.otp-boxes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.otp-box {
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.otp-box:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .phone-input-combined {
+    flex-direction: column;
+    border: none;
+    gap: 10px;
+  }
+  
+  .country-code-left {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    border-right: 1px solid #ddd;
+  }
+  
+  .phone-input-field {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  
+  .get-otp-inside {
+    width: 100%;
+    border-radius: 8px;
+  }
+  
+  .otp-box {
+    width: 45px;
+    height: 45px;
+  }
+}
+/* Button Styles */
+.login-btn,
+.continue-btn,
+.submit-btn,
+.get-otp-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.3rem;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.login-btn:hover:not(:disabled),
+.continue-btn:hover:not(:disabled),
+.submit-btn:hover:not(:disabled),
+.get-otp-btn:hover:not(:disabled) {
+  background-color: #0d62d9;
+  transform: translateY(-1px);
+}
+
+.login-btn:active:not(:disabled),
+.continue-btn:active:not(:disabled),
+.submit-btn:active:not(:disabled),
+.get-otp-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.login-btn:disabled,
+.continue-btn:disabled,
+.submit-btn:disabled,
+.get-otp-btn:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Get OTP Button in Phone Section */
+.get-otp-btn {
+  padding: 12px 20px;
+  background-color: #28a745;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.get-otp-btn:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+/* OTP Input Container */
+.otp-input-container {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+
+.otp-box {
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  background: white;
+}
+
+.otp-box:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  outline: none;
+}
+
+/* Link Styles */
+.login-link,
+p {
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: inherit;
+  font-weight: 600;
+  padding: 0;
+}
+
+.link-btn:hover {
+  color: #0056b3;
+}
+
+.link-btn:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Login Form Specific Styles */
+.login-form {
+  margin-top: 1rem;
+}
+
+/* Grid Layout for Two-Column Forms */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 0.5rem;
+}
+
+.form-grid-2 .form-group {
+  margin-bottom: 0;
+}
+
+/* Validation Tick */
+.validation-tick {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #28a745;
+  font-size: 18px;
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Input with Validation */
+.input-with-validation {
+  position: relative;
+  width: 100%;
+}
+
+.input-with-validation input {
+  padding-right: 45px;
+  width: 100%;
+}
+
+.input-with-validation.password-field .validation-tick {
+  right: 50px;
+}
+
+/* Captcha/reCAPTCHA Styles */
+.captcha-container {
+  margin: 1.5rem 0;
+}
+
+.captcha-box {
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.captcha-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.captcha-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+
+.captcha-checkbox label {
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  cursor: pointer;
+}
+
+.captcha-logo {
+  text-align: right;
+}
+
+.recaptcha-logo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 2px;
+}
+
+.privacy-terms {
+  font-size: 0.7rem;
+  color: #666;
+}
+
+/* OTP Timer */
+.otp-timer {
+  text-align: center;
+  color: #dc3545;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+/* Resend OTP Button */
+.resend-otp-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  padding: 5px;
+}
+
+.resend-otp-btn:hover:not(:disabled) {
+  color: #0056b3;
+}
+
+.resend-otp-btn:disabled {
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+  
+  .login-left {
+    padding: 1.5rem;
+    min-height: 30vh;
+  }
+  
+  .login-right {
+    padding: 1.5rem;
+    min-height: 70vh;
+  }
+
+  .login-form-container {
+    max-height: none;
+    padding: 0.5rem;
+  }
+  
+  .login-image-placeholder h1 {
+    font-size: 2rem;
+  }
+  
+  .login-image-placeholder p {
+    font-size: 1rem;
+  }
+  
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-grid-2 .form-group {
+    margin-bottom: 1.5rem;
+  }
+  
+  .phone-wrapper {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .get-otp-btn {
+    width: 100%;
+  }
+  
+  .otp-input-container {
+    gap: 8px;
+  }
+  
+  .otp-box {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-form-container {
+    max-width: 100%;
+  }
+
+  .form-group input,
+  .form-group select {
+    font-size: 0.95rem;
+    padding: 10px 14px;
+  }
+
+  .login-btn,
+  .continue-btn,
+  .submit-btn {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+
+  .otp-box {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Loading State */
+.login-btn:disabled,
+.continue-btn:disabled,
+.submit-btn:disabled {
+  position: relative;
+}
+
+/* Smooth Transitions */
+* {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Print Styles */
+@media print {
+  .login-container {
+    display: none;
+  }
+}
+.otp-label{
+  padding: 10px;
+
+}
+

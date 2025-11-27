@@ -1,0 +1,309 @@
+/* components/Signup.css */
+
+/* Disable transitions and animations to eliminate perceived blinking */
+*,
+*::before,
+*::after {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+.signup-container {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.form-step {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #d9d9d9;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-step h2 {
+  color: #1a2a6c;
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.form-step h3 {
+  color: #4a4a4a;
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #343434;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #ffffff;
+}
+
+/* OTP input boxes only */
+.form-group .otp-box {
+  width: 45px;          /* smaller width */
+  height: 45px;         /* make it square if you want */
+  padding: 0;
+  text-align: center;
+  font-size: 18px;
+  margin: 0 5px;        /* spacing between boxes */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #1a2a6c;
+  outline: 1px solid #1a2a6c;
+  box-shadow: none;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+.error-message {
+  background-color: #fee;
+  color: #c33;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  border: 1px solid #fcc;
+}
+
+.success-message {
+  background-color: #efe;
+  color: #363;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  border: 1px solid #cfc;
+}
+
+.otp-verification {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.otp-verification input {
+  flex: 1;
+}
+
+.verify-otp-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.verify-otp-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.verify-otp-btn:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Phone input field with Get OTP inside */
+.phone-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phone-field {
+  position: relative;
+  flex: 1;
+}
+
+.phone-field input {
+  width: 100%;
+  padding: 12px 100px 12px 10px; /* extra space for button */
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.get-otp-inline {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #1a2a6c;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.get-otp-inline:disabled {
+  background-color: #888;
+  cursor: not-allowed;
+}
+
+.get-otp-inline:hover:not(:disabled) {
+  background-color: #15225c;
+}
+
+
+.country-code {
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.continue-btn,
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #1a2a6c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.continue-btn:focus,
+.submit-btn:focus,
+.continue-btn:hover,
+.submit-btn:hover {
+  background-color: #15225c;
+  outline: none;
+}
+
+.back-btn {
+  padding: 12px;
+  background-color: #6c757d;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.back-btn:focus,
+.back-btn:hover {
+  background-color: #545b62;
+  outline: none;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.button-group button {
+  flex: 1;
+}
+
+.checkbox-group {
+  margin: 22px 0;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #555555;
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 22px;
+  color: #666666;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #1a2a6c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link a:hover,
+.login-link a:focus {
+  text-decoration: underline;
+}
+
+.captcha {
+  margin: 24px 0;
+  padding: 16px;
+  background-color: #f5f5f5;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid #d9d9d9;
+  color: #555555;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .signup-container {
+    margin: 20px auto;
+    padding: 12px;
+  }
+
+  .form-step {
+    padding: 24px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+}

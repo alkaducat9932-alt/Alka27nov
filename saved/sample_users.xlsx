@@ -1,0 +1,4 @@
+id,FirstName,LastName,Email,MobileNo,County,SchoolName,Designation,Group
+1,John,Doe,john.doe@example.com,5551234567,Fulton,Atlanta High School,Principal,B
+2,Jane,Smith,jane.smith@example.com,5559876543,DeKalb,DeKalb Central School,Superintendent,B
+3,Michael,Johnson,michael.johnson@example.com,5555555555,Cobb,Cobb County Schools,Assistant Superintendent,C

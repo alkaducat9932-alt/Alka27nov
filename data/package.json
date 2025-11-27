@@ -1,0 +1,62 @@
+{
+  "name": "ge0rgiademo",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "backend:start": "npm --prefix backend run start",
+    "backend:dev": "npm --prefix backend run dev",
+    "tunnel": "ngrok http 3001",
+    "dev:all": "concurrently -n backend,expo -c yellow,cyan \"npm:backend:dev\" \"expo start\"",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "build:android": "eas build -p android --profile preview",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~6.1.2",
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "@react-navigation/native": "^7.1.14",
+    "@react-navigation/native-stack": "^7.3.21",
+    "@react-navigation/stack": "^7.4.3",
+    "expo": "~54.0.11",
+    "expo-auth-session": "~7.0.8",
+    "expo-document-picker": "^14.0.7",
+    "expo-linear-gradient": "~15.0.7",
+    "expo-status-bar": "~3.0.8",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.4",
+    "react-native-gesture-handler": "~2.28.0",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-vector-icons": "^10.3.0",
+    "react-native-web": "^0.21.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@testing-library/jest-native": "^5.4.3",
+    "@testing-library/react-native": "^13.3.3",
+    "@types/jest": "^29.5.0",
+    "@types/react": "~19.1.10",
+    "@types/react-native-vector-icons": "^6.4.18",
+    "babel-jest": "~29.7.0",
+    "concurrently": "^9.2.1",
+    "jest": "~29.7.0",
+    "jest-environment-jsdom": "~29.7.0",
+    "json-server": "^1.0.0-beta.3",
+    "react-test-renderer": "^19.1.0",
+    "ts-jest": "^29.4.4",
+    "typescript": "~5.9.2"
+  },
+  "expo": {
+    "doctor": {
+      "reactNativeDirectoryCheck": {
+        "listUnknownPackages": false
+      }
+    }
+  },
+  "private": true
+}

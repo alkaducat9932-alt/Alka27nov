@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.0",
+  "id": "79306d6f-4761-4a8c-9cbb-e30747f5b764",
+  "packageName": "com.example.a113",
+  "developer": {
+    "name": "GaDOEDIAL",
+    "websiteUrl": "https://localhost:3000",
+    "privacyUrl": "https://localhost:3000/privacy.html",
+    "termsOfUseUrl": "https://localhost:3000/terms.html"
+  },
+  "name": {
+    "short": "GaDOEDIAL",
+    "full": "GaDOEDIAL App"
+  },
+  "description": {
+    "short": "GaDOEDIAL",
+    "full": "GaDOEDIAL App"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#FFFFFF",
+  "staticTabs": [],
+  "configurableTabs": [],
+  "bots": [],
+  "connectors": [],
+  "composeExtensions": [],
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": [
+    "localhost"
+  ]
+}

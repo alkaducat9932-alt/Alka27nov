@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONNECTEDIN - Complete Your Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .welcome-section {
+            flex: 1;
+            background: linear-gradient(135deg, #1a73e8 0%, #6c8ef5 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .welcome-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .form-section {
+            flex: 1;
+            padding: 40px;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            color: #1a73e8;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .form-header p {
+            color: #5f6368;
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .name-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .name-group .form-group {
+            flex: 1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #3c4043;
+            font-size: 0.9rem;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dadce0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="tel"]:focus,
+        select:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+            outline: none;
+        }
+        
+        .spacing {
+            height: 20px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+        
+        .checkbox-group input {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .checkbox-group label {
+            font-weight: normal;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .checkbox-group a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 25px;
+        }
+        
+        .submit-btn:hover {
+            background: #1669d9;
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            background-color: #fee;
+            color: #c33;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border: 1px solid #fcc;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #efe;
+            color: #363;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border: 1px solid #cfc;
+            display: none;
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .phone-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .country-code {
+            flex: 0 0 80px;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .phone-input {
+            flex: 1;
+        }
+
+        .client-key-info {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+
+        .client-key-info h4 {
+            margin-bottom: 8px;
+            color: #1a73e8;
+        }
+
+        .client-key-info ul {
+            margin-left: 20px;
+            color: #5f6368;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .welcome-section {
+                padding: 30px;
+            }
+            
+            .name-group {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .phone-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .country-code {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Welcome to CONNECTEDIN</h1>
+            <p>The CONNECTEDIN is laser-focused on ensuring the safety of students, teachers, staff, and community members on school campuses each day.</p>
+        </div>
+        
+        <div class="form-section">
+            <div class="form-header">
+                <h2>Complete Your Sign Up</h2>
+                <p>Create your account to get started</p>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+            
+            <form id="signupForm">
+                <div class="form-group">
+                    <h3>Personal Information</h3>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number*</label>
+                    <div class="phone-group">
+                        <select class="country-code" id="countryCode">
+                            <option value="+91">+91</option>
+                            <option value="+1">+1</option>
+                            <option value="+44">+44</option>
+                        </select>
+                        <input type="tel" id="phoneNumber" class="phone-input" placeholder="Enter phone number" required>
+                    </div>
+                </div>
+                
+                <div class="name-group">
+                    <div class="form-group">
+                        <label for="firstName">First Name*</label>
+                        <input type="text" id="firstName" placeholder="Enter your first name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name*</label>
+                        <input type="text" id="lastName" placeholder="Enter your last name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password*</label>
+                    <input type="password" id="password" placeholder="Enter your password (min 6 characters)" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password*</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <!-- NEW: Client Key Field -->
+                <div class="form-group">
+                    <label for="clientKey">Client Key*</label>
+                    <select id="clientKey" required>
+                        <option value="">Select Client Key</option>
+                        <option value="users1key">users1key</option>
+                        <option value="users2key">users2key</option>
+                        <option value="users3key">users3key</option>
+                        <option value="users4key">users4key</option>
+                    </select>
+                    <div class="client-key-info">
+                        <h4>About Client Keys:</h4>
+                        <p>Client keys determine your organization group. If unsure, use:</p>
+                        <ul>
+                            <li><strong>users1key</strong> - Default organization</li>
+                            <li><strong>users2key</strong> - Secondary group</li>
+                            <li><strong>users3key</strong> - Third group</li>
+                            <li><strong>users4key</strong> - Fourth group</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="spacing"></div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agree" required>
+                    <label for="agree">I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Use</a>*</label>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">Complete Sign Up</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <p>Already have an account? <a href="/test-login" style="color: #1a73e8; text-decoration: none;">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            
+            // Hide previous messages
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const countryCode = document.getElementById('countryCode').value;
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const clientKey = document.getElementById('clientKey').value;
+            const fullPhoneNumber = countryCode + phoneNumber;
+            const agreeToTerms = document.getElementById('agree').checked;
+            
+            // Validation
+            if (!firstName || !lastName || !email || !password || !phoneNumber || !clientKey) {
+                showError('Please fill in all required fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showError('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters long');
+                return;
+            }
+            
+            if (!agreeToTerms) {
+                showError('Please agree to the Privacy Policy and Terms of Use');
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating Account...';
+            document.body.classList.add('loading');
+            
+            try {
+                // CORRECTED: Use the exact field names expected by the server
+                const signupData = {
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    password: password,
+                    mobileNo: fullPhoneNumber,
+                    clientKey: clientKey  // This field was missing!
+                };
+                
+                console.log('Sending signup data:', signupData);
+                
+                const response = await fetch('http://localhost:5050/api/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(signupData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('Account created successfully! Redirecting to login...');
+                    // Clear form
+                    document.getElementById('signupForm').reset();
+                    setTimeout(() => {
+                        window.location.href = '/test-login'; // Redirect to login page
+                    }, 2000);
+                } else {
+                    throw new Error(data.error || 'Signup failed');
+                }
+                
+            } catch (error) {
+                console.error('Signup error:', error);
+                showError(error.message || 'Failed to create account. Please try again.');
+            } finally {
+                // Reset loading state
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Complete Sign Up';
+                document.body.classList.remove('loading');
+            }
+        });
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            
+            // Scroll to error message
+            errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            
+            // Scroll to success message
+            successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Real-time password match validation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const errorDiv = document.getElementById('errorMessage');
+            
+            if (confirmPassword && password !== confirmPassword) {
+                showError('Passwords do not match');
+            } else if (errorDiv.style.display === 'block' && errorDiv.textContent === 'Passwords do not match') {
+                errorDiv.style.display = 'none';
+            }
+        });
+
+        // Email validation
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value.trim();
+            const errorDiv = document.getElementById('errorMessage');
+            
+            if (email && !isValidEmail(email)) {
+                showError('Please enter a valid email address');
+            } else if (errorDiv.style.display === 'block' && errorDiv.textContent === 'Please enter a valid email address') {
+                errorDiv.style.display = 'none';
+            }
+        });
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+    </script>
+</body>
+</html>
